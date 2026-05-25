@@ -1,0 +1,42 @@
+<div class="page-header">
+  <h1>Список конференцій</h1>
+  {{#if isAdmin}}
+    <a href="/konferencii/create" class="btn btn-primary">+ Додати конференцію</a>
+  {{/if}}
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Назва конференції</th>
+        <th>Дата початку</th>
+        <th>Дата кінця</th>
+        <th>Місце проведення</th>
+        <th>Кафедра</th>
+        <th>Учасників</th>
+        {{#if isAdmin}}<th>Дії</th>{{/if}}
+      </tr>
+    </thead>
+    <tbody>
+      {{#each konferencii}}
+      <tr>
+        <td>{{inc @index}}</td>
+        <td class="td-main">{{this.nazva}}</td>
+        <td>{{this.data_pochatku}}</td>
+        <td>{{this.data_kinczia}}</td>
+        <td>{{this.mistse_provedennia}}</td>
+        <td><span class="chip">{{this.kafedra}}</span></td>
+        <td class="td-center"><strong>{{this.kilkist}}</strong></td>
+        {{#if isAdmin}}
+        <td>
+          <a href="/konferencii/delete/{{this.id}}" class="btn-del"
+             onclick="return confirm('Видалити?')">✕</a>
+        </td>
+        {{/if}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

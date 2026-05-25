@@ -1,0 +1,32 @@
+<div class="page-header">
+  <h1>Учасники</h1>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Прізвище та ім'я</th>
+        <th>Email</th>
+        <th>Логін</th>
+        <th>Кафедра</th>
+        <th>Місце проживання</th>
+        <th>Роль</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each uchasnyky}}
+      <tr>
+        <td>{{inc @index}}</td>
+        <td class="td-main">{{this.prizvyshe}} {{this.imia}}</td>
+        <td>{{this.email}}</td>
+        <td><code>{{this.login}}</code></td>
+        <td>{{this.kafedra}}</td>
+        <td>{{this.mistse}}</td>
+        <td><span class="chip role-{{this.prava}}">{{this.prava}}</span></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,48 @@
+<div class="hero">
+  <h1>Облік конференцій</h1>
+  <p>Система управління науковими заходами Сумського державного університету</p>
+  {{#unless user}}
+    <a href="/login" class="btn btn-primary">Увійти в систему</a>
+  {{/unless}}
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">📋</div>
+    <div class="stat-label">Конференцій</div>
+    <div class="stat-val">{{konferencii.length}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🏛️</div>
+    <div class="stat-label">Кафедр-організаторів</div>
+    <div class="stat-val">8</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">👥</div>
+    <div class="stat-label">Учасників</div>
+    <div class="stat-val">10</div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-header">
+    <h2>Найближчі конференції</h2>
+    <a href="/konferencii" class="btn btn-outline">Всі конференції →</a>
+  </div>
+  <div class="konf-grid">
+    {{#each konferencii}}
+      {{#if @index}}{{else}}
+      {{/if}}
+    {{/each}}
+    {{#each konferencii}}
+      <div class="konf-card">
+        <div class="konf-badge">{{this.kafedra}}</div>
+        <h3>{{this.nazva}}</h3>
+        <div class="konf-meta">
+          <span>📅 {{this.data_pochatku}}</span>
+          <span>📍 {{this.mistse_provedennia}}</span>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} | КонфОблік СумДУ</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">КонфОблік <span>СумДУ</span></span>
+      </div>
+      <nav>
+        <a href="/" class="nav-link">Головна</a>
+        <a href="/konferencii" class="nav-link">Конференції</a>
+        {{#if user}}
+          <a href="/kafedry" class="nav-link">Кафедри</a>
+          <div class="nav-dropdown">
+            <a href="#" class="nav-link">Звіти ▾</a>
+            <div class="dropdown-menu">
+              <a href="/konf_top">Рейтинг конференцій</a>
+              <a href="/kafedry_top">Рейтинг кафедр</a>
+              <a href="/mistsia_top">Рейтинг місць</a>
+            </div>
+          </div>
+          {{#if isAdmin}}
+            <a href="/uchasnyky" class="nav-link">Учасники</a>
+            <a href="/konferencii/create" class="nav-link nav-add">+ Додати</a>
+          {{/if}}
+          <div class="nav-user">
+            <span class="user-name">{{user.imia}} {{user.prizvyshe}}</span>
+            <span class="user-role {{user.prava}}">{{user.prava}}</span>
+            <a href="/logout" class="btn-logout">Вихід</a>
+          </div>
+        {{else}}
+          <a href="/login" class="btn-login">Увійти</a>
+        {{/if}}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{{body}}}
+  </main>
+
+  <footer>
+    <p>КонфОблік СумДУ &copy; 2025 | Кафедра економічної кібернетики</p>
+  </footer>
+</body>
+</html>

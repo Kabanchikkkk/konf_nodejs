@@ -1,0 +1,31 @@
+<div class="page-header">
+  <h1>🏆 Рейтинг місць проживання</h1>
+  <span class="subtitle">Топ-10 за кількістю учасників</span>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Місце</th>
+        <th>Назва</th>
+        <th>Адреса</th>
+        <th>Ціна/добу</th>
+        <th>Учасників</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each top}}
+      <tr class="{{#if (eq @index 0)}}row-gold{{else}}{{#if (eq @index 1)}}row-silver{{else}}{{#if (eq @index 2)}}row-bronze{{/if}}{{/if}}{{/if}}">
+        <td class="td-center rank">
+          {{#if (eq @index 0)}}🥇{{else}}{{#if (eq @index 1)}}🥈{{else}}{{#if (eq @index 2)}}🥉{{else}}{{inc @index}}{{/if}}{{/if}}{{/if}}
+        </td>
+        <td class="td-main">{{this.nazva}}</td>
+        <td>{{this.adresa}}</td>
+        <td>{{this.cina_za_dobu}} грн</td>
+        <td class="td-center"><strong>{{this.kilkist}}</strong></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
